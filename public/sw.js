@@ -1,4 +1,4 @@
-const cacheName = 'ld-price-v12'
+const cacheName = 'ld-price-v13'
 const shell = ['/', '/app.js', '/catalog.js', '/styles.css', '/manifest.webmanifest', '/logo.png', '/icon-192.png', '/icon-512.png']
 const catalogPath = '/api/catalog'
 
