@@ -115,14 +115,14 @@ main > .muted { color: inherit; }
 
 .santa-flight { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .santa-flight { display: block; position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
-  .santa-flight svg { position: absolute; width: clamp(150px, 24vw, 260px); height: auto; left: 0; top: 0; opacity: .78; animation: santa-crossing 22s linear infinite; }
+  .santa-flight { display: block; position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .santa-flight svg { position: absolute; width: clamp(150px, 24vw, 260px); height: auto; left: 0; top: 0; opacity: .48; animation: santa-crossing 25s linear infinite; --lane: 0vh; --start-x: -300px; --end-x: 105vw; }
   .santa-flight .deer-leg { transform-box: fill-box; transform-origin: 50% 0; animation: deer-gallop .45s ease-in-out infinite alternate; animation-delay: var(--phase); }
   .santa-flight .deer-leg.back { animation-direction: alternate-reverse; }
   @keyframes deer-gallop { from { transform: rotate(-25deg); } to { transform: rotate(25deg); } }
   @keyframes santa-crossing {
-    0%, 12% { transform: translate(-110%, calc(55vh + 17vw)) rotate(-30deg); }
-    65%, 100% { transform: translate(105vw, calc(55vh - 60.6vw)) rotate(-30deg); }
+    0% { transform: translate(var(--start-x), calc(55vh + 173.205px + var(--lane))) rotate(-30deg); }
+    100% { transform: translate(var(--end-x), calc(55vh - 60.622vw + var(--lane))) rotate(-30deg); }
   }
 }
 
@@ -142,3 +142,12 @@ main > .muted { color: inherit; }
 }
 #share-categories input { width: 1.15rem; min-height: 0; height: 1.15rem; flex: none; }
 #share-downloads a { display: block; width: fit-content; padding-block: .4rem; }
+
+/* Decorative background: five independent sleighs behind all content. */
+body { isolation: isolate; }
+body > :not(.santa-flight):not(script) { position: relative; z-index: 1; }
+.santa-flight svg:nth-child(1) { --lane: -22vh; animation-delay: -2s; }
+.santa-flight svg:nth-child(2) { --lane: -11vh; animation-delay: -7s; }
+.santa-flight svg:nth-child(3) { --lane: 0vh; animation-delay: -12s; }
+.santa-flight svg:nth-child(4) { --lane: 12vh; animation-delay: -17s; }
+.santa-flight svg:nth-child(5) { --lane: 24vh; animation-delay: -22s; }
