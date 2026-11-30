@@ -113,46 +113,19 @@ summary span { float: right; color: var(--muted); font-weight: 500; margin-left:
 
 main > .muted { color: inherit; }
 
-.snowfall {
-  display: none;
-}
+.santa-flight { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .snowfall {
-    display: block;
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .snowfall ~ header, .snowfall ~ main {
-    position: relative;
-  }
-  .snowfall span {
-    position: absolute;
-    top: -1rem;
-    color: #fff;
-    opacity: .7;
-    line-height: 1;
-    animation: snowfall linear infinite;
-  }
-  .snowfall span:nth-child(1) { left: 3%; font-size: 13px; animation-duration: 13s; animation-delay: -4s; }
-  .snowfall span:nth-child(2) { left: 9%; font-size: 16px; animation-duration: 17s; animation-delay: -11s; }
-  .snowfall span:nth-child(3) { left: 17%; font-size: 12px; animation-duration: 12s; animation-delay: -9s; }
-  .snowfall span:nth-child(4) { left: 24%; font-size: 14px; animation-duration: 16s; animation-delay: -2s; }
-  .snowfall span:nth-child(5) { left: 32%; font-size: 13px; animation-duration: 14s; animation-delay: -10s; }
-  .snowfall span:nth-child(6) { left: 40%; font-size: 15px; animation-duration: 18s; animation-delay: -15s; }
-  .snowfall span:nth-child(7) { left: 48%; font-size: 12px; animation-duration: 15s; animation-delay: -5s; }
-  .snowfall span:nth-child(8) { left: 55%; font-size: 14px; animation-duration: 12s; animation-delay: -8s; }
-  .snowfall span:nth-child(9) { left: 63%; font-size: 16px; animation-duration: 16s; animation-delay: -7s; }
-  .snowfall span:nth-child(10) { left: 71%; font-size: 13px; animation-duration: 19s; animation-delay: -13s; }
-  .snowfall span:nth-child(11) { left: 79%; font-size: 14px; animation-duration: 14s; animation-delay: -3s; }
-  .snowfall span:nth-child(12) { left: 87%; font-size: 12px; animation-duration: 17s; animation-delay: -12s; }
-  .snowfall span:nth-child(13) { left: 94%; font-size: 15px; animation-duration: 15s; animation-delay: -9s; }
-  .snowfall span:nth-child(14) { left: 98%; font-size: 13px; animation-duration: 13s; animation-delay: -6s; }
-  @keyframes snowfall {
-    to { transform: translateY(calc(100vh + 2rem)); }
+  .santa-flight { display: block; position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+  .santa-flight svg { position: absolute; width: clamp(150px, 24vw, 260px); height: auto; left: 0; top: 0; opacity: .78; animation: santa-crossing 22s linear infinite; }
+  .santa-flight .deer-leg { transform-box: fill-box; transform-origin: 50% 0; animation: deer-gallop .45s ease-in-out infinite alternate; animation-delay: var(--phase); }
+  .santa-flight .deer-leg.back { animation-direction: alternate-reverse; }
+  @keyframes deer-gallop { from { transform: rotate(-25deg); } to { transform: rotate(25deg); } }
+  @keyframes santa-crossing {
+    0%, 12% { transform: translate(-110%, calc(55vh + 17vw)) rotate(-30deg); }
+    65%, 100% { transform: translate(105vw, calc(55vh - 60.6vw)) rotate(-30deg); }
   }
 }
+
 
 .share-footer { position: relative; padding-bottom: 2rem; }
 .share-panel summary { font-size: 1rem; }
